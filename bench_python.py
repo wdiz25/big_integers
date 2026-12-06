@@ -1,10 +1,8 @@
-#!/usr/bin/env python3
 """
 Time Python's built-in int multiplication on the same operands as bench.cpp.
 The cost of an equivalent empty loop is measured separately and subtracted.
-
-Usage: python3 bench_python.py
 """
+
 from time import perf_counter
 
 REPS = 5000

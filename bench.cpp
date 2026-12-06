@@ -2,8 +2,6 @@
 //
 // time bigint_multiply on the operands in bench_inputs_<bits>.txt.
 // only the actual multiplications are timed.
-//
-// Usage: ./bench
 
 #include <chrono>
 #include <vector>

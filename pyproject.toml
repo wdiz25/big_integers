@@ -1,0 +1,10 @@
+[project]
+name = "big-integers"
+version = "1.0.0"
+description = "C++ implementation of 2048-bit big integer type tested against Python"
+readme = "README.md"
+authors = [
+    { name = "William Disman", email = "61093919+wdiz25@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = []

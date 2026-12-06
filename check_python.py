@@ -1,9 +1,7 @@
-#!/usr/bin/env python3
 """
 Cross-check the C++ bigint multiplication against Python
-
-Usage: python3 check_python.py ./bigint_cli [num_random_cases] [seed]
 """
+
 import random
 import subprocess
 import sys

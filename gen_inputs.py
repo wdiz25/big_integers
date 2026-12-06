@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
 """
 Generate benchmark operands used by bench.cpp and bench_python.py.
 Writes bench_inputs_<bits>.txt for bits in 256, 512, 1024.
 Each file has NUM_PAIRS lines "a_hex b_hex" with <bits> bits each.
 """
+
 import random
 
 NUM_PAIRS = 1000
