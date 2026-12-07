@@ -1,5 +1,4 @@
-# Assignment 5: Big Integers
-### Author: William Disman
+# Implementation Analysis of Big Integer Type in C++
 
 ## 1. Big Integer Representation
 
@@ -16,9 +15,9 @@ I opted to use grade-school multiplication since that was most familiar to me. F
 The big integer data structure is tested against known values in test_bigint.cpp. I utilized AI to supplement the test cases I came up with to ensure all edge cases were tested. These tests check a list of pairs against their known products, case-insensitivity, leading zeros, commutativity, conversion between string and big integer, and overflow boundary cases. The data structure is also tested against random operands of varying bit-length using Python multiplication for comparison. Running `make test` yields the following results:
 
 ```
-./test_bigint
+./test_bigint.out
 All 97 checks passed.
-python3 check_python.py ./bigint_cli
+uv run python/check_python.py ./bigint_cli.out
 seed=20261115: 6692 cases (1158 expected overflows), 0 mismatches
 ```
 
@@ -41,4 +40,4 @@ Fixed size big integers of 256 bits, 512 bits, and 1024 bits were tested. Each s
 
 ### Explanation
 
-The results of my testing showed that C++ is faster than Python at 512 bits and 1024 bits, and about equal at 256 bits. However, the rate of speedup did not grow consistently. The greatest speedup between C++ and Python occurred at 512 bits. Additionally, the slowdown from doubling the operand size did not match my expectations. In theory, grade-school multiplication should be ${\text{O}(n^2)}$, but my results did not follow this pattern. For C++, from 256 to 512 bits there was only a 1.8x slowdown, and from 512 to 1024 bits the slowdown was 3.2x. Both of these numbers should have been closer to 4. Interestingly, for Python the slowdown was 3.5x and 2.3x for the same values. This is flipped from what the result was with C++. I do not have an explaination for this. Initially, I only tested 2,000 passes, but similar results prompted me to increase to 5,000 to rule out run-to-run variations as the cause. Based on documentation, Python is also using grade-school multiplication for numbers up to 70 30-bit digits, which all of the test cases met. This leads me to conclude that the differences in speed between C++ and Python at small sizes are likely due to fixed per-call costs such as looking for used limbs, zeroing the product buffer, and copying the result. With larger sized integers, the small difference between 32-bit limbs and 30-bit digits likely affected the overall speed of Python's implementation since more operations are needed. By using a variable-length array, a limb-count variable in the data structure, or 64-bit limbs I could have possibly improved the speed of my implementation.
+The results of my testing showed that C++ is faster than Python at 512 bits and 1024 bits, and about equal at 256 bits. However, the rate of speedup did not grow consistently. The greatest speedup between C++ and Python occurred at 512 bits. Additionally, the slowdown from doubling the operand size did not match my expectations. In theory, grade-school multiplication should be ${\text{O}(n^2)}$, but my results did not follow this pattern. For C++, from 256 to 512 bits there was only a 1.8x slowdown, and from 512 to 1024 bits the slowdown was 3.2x. Both of these numbers should have been closer to 4. Interestingly, for Python the slowdown was 3.5x and 2.3x for the same values. This is flipped from what the result was with C++. I do not have an explanation for this. Initially, I only tested 2,000 passes, but similar results prompted me to increase to 5,000 to rule out run-to-run variations as the cause. Based on documentation, Python is also using grade-school multiplication for numbers up to 70 30-bit digits, which all of the test cases met. This leads me to conclude that the differences in speed between C++ and Python at small sizes are likely due to fixed per-call costs such as looking for used limbs, zeroing the product buffer, and copying the result. With larger sized integers, the small difference between 32-bit limbs and 30-bit digits likely affected the overall speed of Python's implementation since more operations are needed. By using a variable-length array, a limb-count variable in the data structure, or 64-bit limbs I could have possibly improved the speed of my implementation.

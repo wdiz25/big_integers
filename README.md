@@ -1,37 +1,30 @@
-# Assignment 5: Big Integers
-### Author: William Disman
+# Big Integer Type in C++
+![Course: Intro to Cryptography](https://img.shields.io/badge/Course-Intro%20to%20Cryptography-gold?style=flat-square)
+![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fwdiz25%2Fbig_integers%2Fmain%2Fpyproject.toml&style=flat-square)
+![C++ 17](https://img.shields.io/badge/C%2B%2B-17-purple?style=flat-square)
 
-**Programming Language:** C++17 - compiled with g++ 13.3.0
+This project implements a fixed-size 2048-bit unsigned integer type in C++ with hex parsing and overflow-checked multiplication. 2048 bits is the size of an RSA modulus. Correctness is verified with unit checks and randomized cross-checks against Python. The performance of the implementation is benchmarked against Python's built-in integers. See [analysis](ANALYSIS.md) for design decisions and results.
 
-**Test Dependencies:** Python 3.12.3, GNU Make 4.3
+## Usage
 
-Python is utilized for cross-checking and performance comparison. GNU Make is utilized to simplify running the tests with both languages.
+This project is designed to run on Linux and requires g++, make, and uv. On Windows, a WSL2 environment is the preferred method to run the program.
 
-
-## Build
-
+### Build
 ```
 make all
 ```
 
-## Run The Tests
-
+### Run The Tests
 ```
 make test
 ```
 
-Runs `./test_bigint` (unit tests) and `python3 check_python.py ./bigint_cli` (comparison with Python).
-
-## Run The Performance Evaluation
-
+### Run The Performance Evaluation
 ```
 make perf
 ```
 
-Generates the inputs (`python3 gen_inputs.py`), then runs `./bench` (C++), and `python3 bench_python.py` (Python) on the same inputs.
-
-## Clean
-
+### Clean
 ```
 make clean
 ```
